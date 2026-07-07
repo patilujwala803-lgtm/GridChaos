@@ -1,0 +1,23 @@
+{
+  "pythonVersion": "3.14",
+  "pythonPlatform": "Windows",
+  "pythonInterpreter": "C:/Users/krish_a70a01/AppData/Local/Programs/Python/Python314/python.exe",
+  "include": [
+    "e:/Chronos"
+  ],
+  "exclude": [
+    "e:/__pyrefly_virtual__",
+    "e:/Chronos/data",
+    "e:/Chronos/__pycache__"
+  ],
+  "extraPaths": [
+    "e:/Chronos",
+    "C:/Users/krish_a70a01/AppData/Local/Programs/Python/Python314/Lib/site-packages"
+  ],
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "reportUndefinedVariable": false,
+  "reportGeneralTypeIssues": false,
+  "reportOptionalMemberAccess": false,
+  "typeCheckingMode": "off"
+}

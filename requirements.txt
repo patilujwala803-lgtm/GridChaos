@@ -1,0 +1,12 @@
+requests
+feedparser
+networkx
+biopython
+mesa
+numpy
+scipy
+torch
+streamlit
+plotly
+python-dotenv
+reportlab

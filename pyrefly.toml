@@ -1,0 +1,30 @@
+[pyrefly]
+# Python interpreter path — points to the active Python 3.14 installation
+python_interpreter = "C:/Users/krish_a70a01/AppData/Local/Programs/Python/Python314/python.exe"
+
+# Directories to include in type checking
+project_includes = ["e:/Chronos"]
+
+# Skip type checking inside virtual/generated directories
+project_excludes = [
+    "e:/__pyrefly_virtual__",
+    "e:/Chronos/data",
+    "e:/Chronos/__pycache__",
+    "e:/Chronos/.git",
+]
+
+# Search path so pyrefly resolves local packages (agents.*, orchestrator, etc.)
+search_path = [
+    "e:/Chronos",
+    "C:/Users/krish_a70a01/AppData/Local/Programs/Python/Python314/Lib/site-packages"
+]
+
+[pyrefly.errors]
+# Suppress false-positives from pyrefly analysing in-memory code fragments
+# and from packages installed after the interpreter was first indexed.
+missing-module-source = false
+import-error = false
+# sys.stdout is typed as TextIO in pyrefly stubs, but at runtime it is
+# TextIOWrapper which does have .reconfigure(). Suppress this stub mismatch.
+bad-argument-type = false
+attribute-error = false

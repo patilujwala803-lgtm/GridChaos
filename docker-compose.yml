@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  sentinel-agent:
+    build: .
+    container_name: chronos-sentinel
+    command: python agents/sentinel_agent.py
+    volumes:
+      - ./data:/app/data
+    environment:
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+
+  phylogenetic-agent:
+    build: .
+    container_name: chronos-phylogenetic
+    command: python agents/phylogenetic_agent.py
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+
+  mobility-agent:
+    build: .
+    container_name: chronos-mobility
+    command: python agents/mobility_agent.py
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+
+  simulation-agent:
+    build: .
+    container_name: chronos-simulation
+    command: python agents/simulation_agent.py
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+
+  policy-optimizer:
+    build: .
+    container_name: chronos-policy
+    command: python agents/policy_optimizer.py
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONIOENCODING=utf-8
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: chronos-dashboard
+    command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - PYTHONIOENCODING=utf-8
+    depends_on:
+      - sentinel-agent
+      - phylogenetic-agent
+      - mobility-agent
+      - simulation-agent
+      - policy-optimizer
+    restart: unless-stopped
